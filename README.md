@@ -1,4 +1,4 @@
-# SureSend
+# Sure Send
 
 AI-powered job application email automation platform.
 
