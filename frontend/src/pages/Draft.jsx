@@ -1,9 +1,14 @@
 import { useState } from 'react'
 import FlightOverlay, { playPlaneSound } from '../components/FlightOverlay.jsx'
 
-export default function Draft() {
+export default function Draft({ onSend }) {
   const [note, setNote] = useState('')
   const [flying, setFlying] = useState(false)
+  const [recruiterName, setRecruiterName] = useState('Ananya Sharma')
+  const [recruiterEmail, setRecruiterEmail] = useState('ananya@veda.example')
+  const [company, setCompany] = useState('Veda Labs')
+  const [role, setRole] = useState('Product Designer')
+
   return (
     <section className="px-6 py-10">
       <FlightOverlay
@@ -11,7 +16,8 @@ export default function Draft() {
         label="Sending your email..."
         onDone={() => {
           setFlying(false)
-          setNote('Mail sent! Your application email is on its way.')
+          onSend?.({ company, role, recruiterName })
+          setNote('Mail sent! Your application and email counts have been updated.')
         }}
       />
       <div className="flex flex-wrap items-center gap-3">
@@ -21,13 +27,26 @@ export default function Draft() {
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_2fr]">
         <div className="box border-t-4 border-t-[#FF6864]">
           <label className="text-sm font-medium text-[#EBF1FA]">Resume<input className="input" type="file" /></label>
-          {[['Recruiter name', 'Ananya Sharma'], ['Recruiter email', 'ananya@veda.example'], ['Company', 'Veda Labs'], ['Role', 'Product Designer']].map(([l, v]) => (
-            <label key={l} className="text-sm font-medium text-[#EBF1FA]">{l}<input className="input" defaultValue={v} /></label>
-          ))}
+          <label className="text-sm font-medium text-[#EBF1FA]">
+            Recruiter name
+            <input className="input" value={recruiterName} onChange={(e) => setRecruiterName(e.target.value)} />
+          </label>
+          <label className="text-sm font-medium text-[#EBF1FA]">
+            Recruiter email
+            <input className="input" value={recruiterEmail} onChange={(e) => setRecruiterEmail(e.target.value)} />
+          </label>
+          <label className="text-sm font-medium text-[#EBF1FA]">
+            Company
+            <input className="input" value={company} onChange={(e) => setCompany(e.target.value)} />
+          </label>
+          <label className="text-sm font-medium text-[#EBF1FA]">
+            Role
+            <input className="input" value={role} onChange={(e) => setRole(e.target.value)} />
+          </label>
         </div>
         <div className="box">
-          <label className="text-sm font-medium text-[#EBF1FA]">Subject<input className="input" defaultValue="Product Designer application at Veda Labs" /></label>
-          <label className="text-sm font-medium text-[#EBF1FA]">Message<textarea className="input" rows="10" defaultValue={'Hi Ananya,\n\nI’m reaching out about the Product Designer role at Veda Labs. My resume is attached.\n\nThank you for your time,\nDeveloper'} /></label>
+          <label className="text-sm font-medium text-[#EBF1FA]">Subject<input className="input" defaultValue={`${role} application at ${company}`} /></label>
+          <label className="text-sm font-medium text-[#EBF1FA]">Message<textarea className="input" rows="10" defaultValue={`Hi ${recruiterName.split(' ')[0]},\n\nI’m reaching out about the ${role} role at ${company}. My resume is attached.\n\nThank you for your time,\nDeveloper`} /></label>
           <div className="flex flex-wrap gap-3">
             <button className="btn2" onClick={() => setNote('AI drafting is not connected yet.')}>
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">

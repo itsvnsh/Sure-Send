@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 
 const out = ['/', '/login', '/signup']
 
-export default function Navbar({ dark, setDark }) {
+export default function Navbar({ dark, setDark, profile }) {
   const [open, setOpen] = useState(false)
   const loggedOut = out.includes(useLocation().pathname)
   const cls = ({ isActive }) =>
@@ -39,12 +39,16 @@ export default function Navbar({ dark, setDark }) {
           onClick={() => setOpen(!open)}
           aria-label="Profile menu"
           aria-expanded={open}
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-[#FF6864] hover:ring-[#FF6864]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-[#FF6864] hover:ring-[#FF6864]"
         >
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.8" fill="#FF6864" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M5 20a7 7 0 0 1 14 0" fill="#FFFFFF" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
+          {profile?.avatar ? (
+            <img src={profile.avatar} alt={profile.name || 'Profile'} className="h-full w-full object-cover" />
+          ) : (
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.8" fill="#FF6864" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M5 20a7 7 0 0 1 14 0" fill="#FFFFFF" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          )}
         </button>
         {open && (
           <div onClick={() => setOpen(false)} className="box absolute right-4 top-16 z-20 flex w-48 flex-col items-start gap-2 !p-3 text-sm text-[#F2F2F2]">

@@ -10,7 +10,7 @@ export default function Flight() {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate(target, { replace: true })
-    }, 1900)
+    }, 1500)
     return () => clearTimeout(timer)
   }, [navigate, target])
 
@@ -49,7 +49,7 @@ export default function Flight() {
 
           {/* Paper Plane following the path */}
           <g>
-            <animateMotion dur="1.8s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1">
+            <animateMotion dur="1.5s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1">
               <mpath href="#flightPath" />
             </animateMotion>
             <g transform="translate(-22, -20)">

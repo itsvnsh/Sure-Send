@@ -42,6 +42,13 @@ export default function Snowfall() {
     const flakes = Array.from({ length: 55 }, () => makeFlake(true))
     const shedPuffs = []
     let shedFrames = 0
+    const mouse = { x: -9999, y: -9999 }
+
+    const handleMouseMove = (e) => {
+      mouse.x = e.clientX
+      mouse.y = e.clientY
+    }
+    window.addEventListener('pointermove', handleMouseMove)
 
     const handleButtonClick = (e) => {
       const btn = e.target.closest?.('button, .btn, .btn2, a[class*="btn"]')
@@ -138,6 +145,17 @@ export default function Snowfall() {
         f.x += Math.sin(f.phase) * 0.38 + f.vxDrift
         f.y += f.vy
         f.angle += f.spin
+
+        // Gentle cursor breeze repulsion
+        const dx = f.x - mouse.x
+        const dy = f.y - mouse.y
+        const distSq = dx * dx + dy * dy
+        if (distSq > 1 && distSq < 6400) {
+          const dist = Math.sqrt(distSq)
+          const push = (80 - dist) / 80
+          f.x += (dx / dist) * push * 2.1
+          f.y += (dy / dist) * push * 0.8
+        }
 
         if (f.x < -10) f.x = width + 10
         if (f.x > width + 10) f.x = -10
@@ -250,6 +268,7 @@ export default function Snowfall() {
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', handleMouseMove)
       document.removeEventListener('click', handleButtonClick, true)
     }
   }, [])

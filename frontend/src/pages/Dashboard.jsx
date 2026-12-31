@@ -1,24 +1,25 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-const data = {
-  Applications: [['Veda Labs', 'Product Designer', 'Submitted'], ['Kiran Studio', 'UX Designer', 'Pending'], ['Nava Systems', 'Design Intern', 'Submitted']],
-  Emails: [['Ananya Sharma', 'Product Designer application', 'Sent'], ['Rohan Verma', 'UX Designer role', 'Pending'], ['Priya Nair', 'Design internship', 'Sent']],
-}
-
-const stats = [
-  ['Applications', '3', 'bg-[#1E3A5F] text-white'],
-  ['Emails sent', '2', 'badge-success'],
-  ['Pending', '1', 'badge-pending'],
-]
-
-export default function Dashboard() {
+export default function Dashboard({ profile, outreach }) {
   const [tab, setTab] = useState('Applications')
+  const data = outreach || { Applications: [], Emails: [] }
+
+  const applicationsCount = data.Applications.length
+  const emailsSentCount = data.Emails.filter(([, , status]) => status === 'Sent').length
+  const pendingCount = data.Applications.filter(([, , status]) => status === 'Pending').length
+
+  const stats = [
+    ['Applications', String(applicationsCount), 'bg-[#1E3A5F] text-white'],
+    ['Emails sent', String(emailsSentCount), 'badge-success'],
+    ['Pending', String(pendingCount), 'badge-pending'],
+  ]
+
   return (
     <section className="px-6 py-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-[#1E3A5F]">Good morning, Developer.</h1>
+          <h1 className="text-3xl font-bold text-[#1E3A5F]">Good morning, {profile?.name || 'Developer'}.</h1>
           <p className="page-sub mt-1 text-sm text-[#64748B]">Here’s where your job outreach stands today.</p>
         </div>
         <Link to="/draft" className="btn">
@@ -57,8 +58,8 @@ export default function Dashboard() {
       </div>
 
       <ul className="box divide-y divide-white/15 !py-2">
-        {data[tab].map(([name, detail, status]) => (
-          <li key={name} className="flex flex-wrap items-center justify-between gap-3 py-4">
+        {data[tab].map(([name, detail, status], idx) => (
+          <li key={`${name}-${idx}`} className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B1120]/30 text-xs font-bold text-[#F26B5B] ring-1 ring-white/15">
                 {name[0]}

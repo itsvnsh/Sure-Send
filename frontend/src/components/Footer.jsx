@@ -9,9 +9,9 @@ export default function Footer() {
           SureSend © 2026
         </p>
         <div className="flex gap-5">
-          <Link to="/help" className="transition-colors hover:text-[#FF6864]">Privacy</Link>
-          <Link to="/help" className="transition-colors hover:text-[#FF6864]">Terms</Link>
-          <Link to="/help" className="transition-colors hover:text-[#FF6864]">Support</Link>
+          <Link to="/privacy" className="transition-colors hover:text-[#FF6864]">Privacy</Link>
+          <Link to="/terms" className="transition-colors hover:text-[#FF6864]">Terms</Link>
+          <Link to="/support" className="transition-colors hover:text-[#FF6864]">Support</Link>
         </div>
         <div className="flex gap-5">
           <a href="https://github.com/itsvnsh/Sure-Send" target="_blank" rel="noreferrer" className="transition-colors hover:text-[#FF6864]">GitHub</a>

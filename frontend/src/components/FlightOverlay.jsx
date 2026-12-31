@@ -64,7 +64,7 @@ export default function FlightOverlay({ open, label = 'Taking flight...', onDone
     if (!open) return
     const timer = setTimeout(() => {
       onDone?.()
-    }, 4200)
+    }, 1500)
     return () => clearTimeout(timer)
   }, [open, onDone])
 
@@ -159,9 +159,9 @@ export default function FlightOverlay({ open, label = 'Taking flight...', onDone
           {/* Destination pulse */}
           <circle cx="600" cy="42" r="7" fill="#5B8EE6" fillOpacity="0.45" />
 
-          {/* Paper Plane following the coiled path */}
+          {/* Paper Plane following the coiled path continuously every 1.5s */}
           <g>
-            <animateMotion dur="3.1s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1">
+            <animateMotion dur="1.5s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1">
               <mpath href="#coiledFlightPath" />
             </animateMotion>
             <g transform="translate(-22, -20)">

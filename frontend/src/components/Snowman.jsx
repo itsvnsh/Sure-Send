@@ -39,12 +39,12 @@ export default function Snowman({ dark }) {
     emojiTimer: 0,
   })
 
-  const applyTransform = () => {
+  const applyTransform = (squashX = 1, squashY = 1) => {
     const el = elRef.current
     const s = stateRef.current
     if (!el) return
     const scale = s.dragging ? 1.06 : 1
-    el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotate(${s.tilt.toFixed(1)}deg) scale(${scale})`
+    el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotate(${s.tilt.toFixed(1)}deg) scale(${(scale * squashX).toFixed(3)}, ${(scale * squashY).toFixed(3)})`
   }
 
   useEffect(() => {
@@ -63,10 +63,21 @@ export default function Snowman({ dark }) {
 
       if (falling || moving) {
         s.vy += 0.78
-        s.x = clampX(s.x + s.vx)
-        s.vx *= 0.94
+        s.x += s.vx
+        const minX = 8
+        const maxX = window.innerWidth - WIDTH - 8
+        if (s.x <= minX) {
+          s.x = minX
+          s.vx = Math.abs(s.vx) * 0.55
+        } else if (s.x >= maxX) {
+          s.x = maxX
+          s.vx = -Math.abs(s.vx) * 0.55
+        }
+        s.vx *= 0.95
         s.y += s.vy
 
+        let sx = 1
+        let sy = 1
         if (s.y >= groundY) {
           s.y = groundY
           const fallDist = groundY - s.dropStartY
@@ -92,14 +103,16 @@ export default function Snowman({ dark }) {
           }
 
           if (Math.abs(s.vy) > 5.2) {
-            s.vy = -s.vy * 0.32
+            sx = 1.16
+            sy = 0.86
+            s.vy = -s.vy * 0.34
           } else {
             s.vy = 0
           }
         }
 
         s.tilt = Math.max(-14, Math.min(14, s.vx * 1.4))
-        applyTransform()
+        applyTransform(sx, sy)
         s.rafId = requestAnimationFrame(runPhysics)
       } else {
         s.y = groundY

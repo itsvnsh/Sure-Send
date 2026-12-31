@@ -120,17 +120,17 @@
 }
 
 .bg-ivory-texture {
-  background-color: #EAE6D8;
+  background-color: var(--custom-bg, #EAE6D8);
   background-image:
-    radial-gradient(#D5CFBE 1.3px, transparent 1.3px),
-    linear-gradient(to right, #DBD6C6 1px, transparent 1px),
-    linear-gradient(to bottom, #DBD6C6 1px, transparent 1px);
+    radial-gradient(rgba(30, 58, 95, 0.14) 1.3px, transparent 1.3px),
+    linear-gradient(to right, rgba(30, 58, 95, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 95, 0.06) 1px, transparent 1px);
   background-size: 26px 26px, 52px 52px, 52px 52px;
   background-position: 0 0, 0 0, 0 0;
 }
 
 .bg-header-texture {
-  background-color: #2378A4;
+  background-color: var(--custom-header, #2378A4);
   background-image: repeating-linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.085) 0px,
@@ -141,7 +141,7 @@
 }
 
 .bg-footer-texture {
-  background-color: #2378A4;
+  background-color: var(--custom-header, #2378A4);
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
     radial-gradient(rgba(242, 107, 91, 0.22) 1px, transparent 1px);
@@ -151,7 +151,7 @@
 
 .flight-trail {
   stroke-dasharray: 8 10;
-  animation: drawTrail 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: drawTrail 1.5s linear infinite;
 }
 
 .cloud-float {
@@ -167,7 +167,8 @@
     background-size: 18px 18px, 24px 24px;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg bg-[#F26B5B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#E05A4A] hover:shadow active:scale-[0.99];
+    @apply inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:brightness-95 hover:shadow active:scale-[0.99];
+    background-color: var(--custom-btn, #F26B5B);
   }
   .btn2 {
     @apply inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg border border-[#2378A4]/35 bg-[#E6E4DD] px-5 py-2.5 text-sm font-semibold text-[#1A4B66] transition-all duration-150 hover:border-[#2378A4] hover:bg-[#DCD9CF];
@@ -185,7 +186,7 @@
 
 /* Dark Mode Palette (Less dark, high-contrast popping buttons) */
 .dark.bg-ivory-texture {
-  background-color: #141D2F;
+  background-color: var(--custom-bg, #141D2F);
   background-image:
     radial-gradient(#22314F 1.25px, transparent 1.25px),
     linear-gradient(to right, #22314F 1px, transparent 1px),
@@ -195,7 +196,7 @@
 
 .dark .bg-header-texture,
 .dark .bg-footer-texture {
-  background-color: #0D253F;
+  background-color: var(--custom-header, #0D253F);
   border-color: #2A4D73;
 }
 
@@ -210,14 +211,14 @@
 }
 
 .dark .btn {
-  background-color: #FF7362;
+  background-color: var(--custom-btn, #FF7362);
   color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(255, 115, 98, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px rgba(255, 115, 98, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .dark .btn:hover {
-  background-color: #FF8778;
-  box-shadow: 0 6px 20px rgba(255, 115, 98, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.28);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(255, 115, 98, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
 .dark .badge-success {
